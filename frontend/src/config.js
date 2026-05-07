@@ -1,4 +1,4 @@
-const rawApiBase = 'http://185.231.59.74/api'
+const rawApiBase = 'https://api.hessamp.com/api'
 const apiUrl = new URL(rawApiBase)
 
 apiUrl.port = ''

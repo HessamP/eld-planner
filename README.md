@@ -15,7 +15,7 @@ gunicorn -c gunicorn.conf.py config.wsgi:application
 Environment overrides:
 ```bash
 export DJANGO_DEBUG=false
-export DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1
+export DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1,api.hessamp.com
 export GUNICORN_BIND=0.0.0.0:8000
 ```
 
@@ -29,13 +29,13 @@ Run the backend container:
 ```bash
 docker volume create eld_backend_data
 docker run --rm -p 8000:8000 \
-  -e DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1 \
+  -e DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1,api.hessamp.com \
   -e DJANGO_DB_PATH=/data/db.sqlite3 \
   -v eld_backend_data:/data \
   eld-backend
 ```
 
-The container is backend-only. It runs migrations and then starts Gunicorn on port `8000`. The frontend should be deployed separately and call this backend at `/api/`.
+The container is backend-only. It runs migrations and then starts Gunicorn on port `8000`. The frontend should be deployed separately and call this backend at `https://api.hessamp.com/api/`.
 
 ### Backend (Docker Compose)
 For easier local startup:
